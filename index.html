@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TextSummary | Estatísticas do seu texto</title>
+  <meta name="description" content="Cole um texto e veja palavras, caracteres, parágrafos, tempo de leitura, palavras mais usadas e legibilidade.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1 class="marca">Text<span>Summary</span></h1>
+      <p>Cole ou escreva um texto e veja tudo sobre ele na hora.</p>
+    </div>
+    <div class="acoes">
+      <button class="btn claro" id="exemplo">Texto de exemplo</button>
+      <label class="btn claro" for="arquivo">Abrir .txt</label>
+      <input type="file" id="arquivo" accept=".txt,text/plain" hidden>
+      <button class="btn claro" id="limpar">Limpar</button>
+      <button class="btn" id="copiar">Copiar relatório</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="editor">
+      <label class="sr" for="texto">Seu texto</label>
+      <textarea id="texto" placeholder="Cole seu texto aqui…" spellcheck="true"></textarea>
+      <div class="editor__rodape">
+        <span id="contagem-viva">0 palavras</span>
+        <label class="meta">Meta de palavras <input type="number" id="meta" min="0" step="50" placeholder="—"></label>
+      </div>
+      <div class="meta-barra" id="meta-barra" hidden><i></i></div>
+    </section>
+
+    <aside class="stats" aria-live="polite">
+      <div class="cards">
+        <div class="card grande"><small>Palavras</small><b id="s-palavras">0</b></div>
+        <div class="card grande"><small>Caracteres</small><b id="s-chars">0</b><span id="s-chars-sem">0 sem espaços</span></div>
+        <div class="card"><small>Frases</small><b id="s-frases">0</b></div>
+        <div class="card"><small>Parágrafos</small><b id="s-paragrafos">0</b></div>
+        <div class="card"><small>Tempo de leitura</small><b id="s-leitura">0 s</b></div>
+        <div class="card"><small>Tempo de fala</small><b id="s-fala">0 s</b></div>
+      </div>
+
+      <section class="bloco">
+        <h2>Legibilidade</h2>
+        <div class="leg">
+          <div class="leg__barra"><i id="leg-marca"></i></div>
+          <div class="leg__rot"><span>Difícil</span><span>Fácil</span></div>
+        </div>
+        <p class="leg__txt" id="leg-txt">—</p>
+        <dl class="mini">
+          <div><dt>Palavras por frase</dt><dd id="m-ppf">0</dd></div>
+          <div><dt>Letras por palavra</dt><dd id="m-lpp">0</dd></div>
+          <div><dt>Palavras únicas</dt><dd id="m-unicas">0</dd></div>
+          <div><dt>Variedade de vocabulário</dt><dd id="m-var">0%</dd></div>
+        </dl>
+      </section>
+
+      <section class="bloco">
+        <h2>Palavras mais usadas</h2>
+        <ol class="top" id="top"></ol>
+        <label class="check"><input type="checkbox" id="incluir-comuns"> Incluir palavras comuns (de, que, o, a…)</label>
+      </section>
+
+      <section class="bloco">
+        <h2>Frases longas <small id="n-longas"></small></h2>
+        <ul class="longas" id="longas"></ul>
+      </section>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
